@@ -1,0 +1,482 @@
+/* ==========================================================================
+   1. ОБЩИЕ НАСТРОЙКИ И СБРОС ОТСТУПОВ
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* В интерфейсе RimWorld нет скруглённых углов — все окна строго прямоугольные */
+    border-radius: 0 !important; 
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f1115;
+    /* Фоновая сетка, имитирующая разметку планировщика базы в игре */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #dcdedf;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. ВЕРХНЯЯ ШАПКА И МЕНЮ ВКЛАДОК (В СТИЛЕ ПАНЕЛИ «АРХИТЕКТОР»)
+   ========================================================================== */
+header {
+    background-color: #191d23;
+    border-bottom: 2px solid #4d5561;
+    padding: 18px 15px 0 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+}
+
+.game-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.game-subtitle {
+    color: #9aa3af;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Обычная кнопка вкладки (ссылка) */
+.tab-link {
+    background-color: #232830;
+    color: #b8c0ca;
+    border: 1px solid #4d5561;
+    border-bottom: none;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.15s;
+}
+
+.tab-link:hover {
+    background-color: #313742;
+    color: #ffffff;
+}
+
+/* Активная (выбранная в данный момент) вкладка */
+.tab-link.active {
+    background-color: #383f4b;
+    color: #f3c65f;
+    border-top: 2px solid #f3c65f;
+}
+
+/* ==========================================================================
+   3. ОСНОВНОЙ КОНТЕЙНЕР И ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+   ========================================================================== */
+main {
+    max-width: 1000px;
+    width: 100%;
+    margin: 25px auto;
+    padding: 0 15px;
+    flex: 1;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   4. ИГРОВЫЕ ОКНА-ПАНЕЛИ И СЕТКИ
+   ========================================================================== */
+.rw-window {
+    background-color: #1b1f26;
+    border: 1px solid #4d5561;
+    box-shadow: inset 0 0 0 1px #101216, 0 4px 12px rgba(0, 0, 0, 0.55);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.rw-header {
+    background-color: #272c35;
+    margin: -20px -20px 16px -20px;
+    padding: 10px 20px;
+    border-bottom: 1px solid #4d5561;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    background-color: #383f4b;
+    border: 1px solid #636d7c;
+    color: #f3c65f;
+    text-transform: uppercase;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+/* ==========================================================================
+   5. ПОЛЗУНОК НАСТРОЕК МИРА (НАСЕЛЁННОСТЬ)
+   ========================================================================== */
+.slider-box {
+    background-color: #14171c;
+    border: 1px solid #3c434e;
+    padding: 12px 15px;
+    margin: 12px 0;
+}
+
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.slider-track {
+    display: flex;
+    gap: 4px;
+    height: 14px;
+}
+
+.slider-step {
+    flex: 1;
+    background-color: #2a303a;
+    border: 1px solid #454d59;
+}
+
+.slider-step.active {
+    background-color: #f3c65f;
+    border-color: #ffe08a;
+}
+
+/* ==========================================================================
+   6. СПИСКИ И ТАБЛИЦЫ
+   ========================================================================== */
+ul {
+    list-style-type: square;
+    margin-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+li strong {
+    color: #f3c65f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92rem;
+}
+
+th, td {
+    padding: 10px 12px;
+    border: 1px solid #3c434e;
+    text-align: left;
+}
+
+th {
+    background-color: #272c35;
+    color: #f3c65f;
+}
+
+tr:nth-child(even) {
+    background-color: #16191f;
+}
+
+tr.recommended {
+    background-color: #232a22;
+    border-left: 3px solid #6ec967;
+}
+
+/* ==========================================================================
+   7. КАРТОЧКИ ПЕРСОНАЖЕЙ И ШКАЛЫ НАВЫКОВ
+   ========================================================================== */
+.pawn-card {
+    background-color: #16191f;
+    border: 1px solid #4d5561;
+    padding: 15px;
+}
+
+.pawn-role {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #f3c65f;
+    border-bottom: 1px solid #3c434e;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #20252d;
+    border: 1px solid #343b46;
+    padding: 5px 10px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+}
+
+.skill-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.passion {
+    color: #ff8c24;
+    font-weight: bold;
+}
+
+.skill-val {
+    background-color: #2f3642;
+    padding: 1px 7px;
+    border: 1px solid #555f6e;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   8. ИГРОВЫЕ КОНВЕРТЫ УВЕДОМЛЕНИЙ
+   ========================================================================== */
+.rw-alert {
+    padding: 12px 16px;
+    margin-top: 15px;
+    border: 1px solid;
+    background-color: #16191f;
+    font-size: 0.92rem;
+}
+
+.rw-alert.good {
+    border-color: #467a42;
+    border-left: 5px solid #6ec967;
+}
+
+.rw-alert.warn {
+    border-color: #8c6d2b;
+    border-left: 5px solid #f3c65f;
+}
+
+.rw-alert.danger {
+    border-color: #8c3434;
+    border-left: 5px solid #d94c4c;
+    background-color: #211515;
+}
+
+.rw-alert strong {
+    display: block;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+}
+
+.rw-alert.good strong { color: #6ec967; }
+.rw-alert.warn strong { color: #f3c65f; }
+.rw-alert.danger strong { color: #ff6b6b; }
+
+/* ==========================================================================
+   9. КНОПКИ ПЕРЕХОДА И ПОДВАЛ
+   ========================================================================== */
+.rw-action-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.rw-btn {
+    background-color: #2b323c;
+    color: #ffffff;
+    border: 1px solid #636d7c;
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rw-btn:hover {
+    background-color: #3c4554;
+    border-color: #f3c65f;
+    color: #f3c65f;
+}
+
+footer {
+    background-color: #13161b;
+    border-top: 1px solid #3c434e;
+    text-align: center;
+    padding: 14px;
+    font-size: 0.82rem;
+    color: #7c8591;
+}
+/* ==========================================================================
+   10. АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА (ЭКРАНЫ ДО 650PX)
+   ========================================================================== */
+@media (max-width: 650px) {
+    .game-title {
+        font-size: 1.45rem;
+        letter-spacing: 2px;
+    }
+
+    .game-subtitle {
+        font-size: 0.75rem;
+        margin-bottom: 12px;
+    }
+
+    /* Вкладки меню на телефоне растягиваются на всю ширину для удобного нажатия */
+    nav {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .tab-link {
+        width: 100%;
+        text-align: center;
+        padding: 9px 12px;
+        border-bottom: 1px solid #4d5561;
+    }
+
+    /* Уменьшаем внутренние отступы окон на узком экране */
+    .rw-window {
+        padding: 15px;
+    }
+
+    .rw-header {
+        margin: -15px -15px 14px -15px;
+        padding: 10px 15px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 0.92rem;
+    }
+
+    /* Таблицы (например, уровни сложности) можно прокручивать пальцем по горизонтали */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    /* Нижние кнопки «Назад» и «Далее» встают друг под другом */
+    .rw-action-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .rw-btn {
+        width: 100%;
+        text-align: center;
+    }
+}/* ==========================================================================
+   9.1. ПОЛНОЦЕННЫЙ ПОДВАЛ САЙТА (FOOTER)
+   ========================================================================== */
+footer {
+    background-color: #13161b;
+    border-top: 2px solid #4d5561;
+    padding: 25px 15px 15px 15px;
+    color: #9aa3af;
+    font-size: 0.88rem;
+    margin-top: 30px;
+}
+
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #2b303a;
+}
+
+.footer-col h4 {
+    color: #f3c65f;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-nav a {
+    color: #b8c0ca;
+    text-decoration: none;
+    transition: 0.15s;
+}
+
+.footer-nav a:hover {
+    color: #f3c65f;
+    padding-left: 4px;
+}
+
+.footer-phone {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+.footer-phone:hover {
+    color: #f3c65f;
+}
+
+.footer-bottom {
+    max-width: 1000px;
+    margin: 15px auto 0 auto;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #6b7380;
+}
